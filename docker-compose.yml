@@ -11,7 +11,9 @@ services:
       - warehouse-data:/var/lib/postgresql/data
 
   airflow:
-    build: ./docker/airflow
+    build:
+      context: .
+      dockerfile: docker/airflow/Dockerfile
     command: standalone
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
