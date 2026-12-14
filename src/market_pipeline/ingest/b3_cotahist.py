@@ -14,9 +14,9 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-# NOT YET VALIDATED from a live network. Confirm this URL pattern on the B3
-# historical quotes page before the first real run.
-COTAHIST_URL_TEMPLATE = "https://bvmf.bmfbovespa.com.br/InstDocs/COTAHIST/COTAHIST_A{year}.ZIP"
+# Validated on 2026-12-14: the InstDocs/COTAHIST path returns 404; this path
+# returns the real ZIP (e.g. 2023 is about 70 MB).
+COTAHIST_URL_TEMPLATE = "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_A{year}.ZIP"
 REQUEST_TIMEOUT_SECONDS = 120
 CHUNK_SIZE_BYTES = 1024 * 1024
 
