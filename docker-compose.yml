@@ -1,0 +1,30 @@
+services:
+  warehouse:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dw
+      POSTGRES_PASSWORD: dw_local_only
+      POSTGRES_DB: market
+    ports:
+      - "5432:5432"
+    volumes:
+      - warehouse-data:/var/lib/postgresql/data
+
+  airflow:
+    build: ./docker/airflow
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      MARKET_DATA_DIR: /opt/airflow/data
+      WAREHOUSE_URL: postgresql+psycopg2://dw:dw_local_only@warehouse:5432/market
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./data:/opt/airflow/data
+    depends_on:
+      - warehouse
+
+volumes:
+  warehouse-data:

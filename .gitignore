@@ -1,0 +1,25 @@
+# data (never commit raw or processed files)
+data/
+*.zip
+*.parquet
+*.csv
+
+# secrets
+.env
+
+# python
+__pycache__/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# airflow
+airflow.db
+airflow.cfg
+logs/
+standalone_admin_password.txt
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
